@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>오늘은 뭘 하지? · 추천템 모음</title>
+  <meta name="description" content="5분 장수 밥상과 가족 건강·안전을 위한 실용템을 번호별로 모았어요. 번호·카테고리·검색으로 쉽게 찾아보세요.">
+  <meta name="theme-color" content="#1f2a44">
+  <meta property="og:title" content="오늘은 뭘 하지? · 추천템 모음">
+  <meta property="og:description" content="5분 장수 밥상과 가족 건강·안전을 위한 실용템을 번호별로 모았어요.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23f26b1d'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold'%3E5%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="disclosure" role="note">
+    이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="hero-kicker">매일 한 가지, 생활에 도움 되는 실용템</p>
+      <h1>오늘은 뭘 하지? <span class="dot">·</span> <span class="accent">추천템 모음</span></h1>
+      <p class="hero-desc">5분 장수 밥상과 가족 건강·안전을 위한 실용템을 번호별로 모았어요</p>
+      <p class="hero-note"><span aria-hidden="true">💡</span> 가격·재고는 쿠팡 접속 시점 기준으로 달라질 수 있어요</p>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="상품 찾기">
+    <div class="controls-inner">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="searchInput" type="search" inputmode="search" enterkeyhint="search"
+               placeholder="상품명이나 번호로 찾기 (예: 가습기, 14)" aria-label="상품명 또는 번호 검색"
+               autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button id="clearBtn" class="clear-btn" type="button" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+      <div id="chips" class="chips" role="group" aria-label="카테고리 선택"></div>
+      <p id="resultCount" class="result-count" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <main id="list" class="list">
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" hidden>
+      <p class="empty-emoji" aria-hidden="true">🔎</p>
+      <p class="empty-title">찾는 상품이 없어요</p>
+      <p class="empty-desc">다른 단어로 검색하거나 ‘전체’를 눌러 주세요.</p>
+      <button id="resetBtn" class="reset-btn" type="button">전체 상품 보기</button>
+    </div>
+    <p id="loadError" class="load-error" hidden>상품 목록을 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <h2 class="footer-title">다른 채널에서도 만나요</h2>
+      <p class="footer-desc">매일 새 레시피와 생활 팁을 올리고 있어요</p>
+      <nav class="channel-links" aria-label="채널 링크">
+        <a class="channel-btn" href="https://www.youtube.com/channel/UCXHka-COYltIM4-NpgI9pDA" target="_blank" rel="noopener noreferrer">
+          <span class="channel-icon yt" aria-hidden="true">▶</span>
+          <span class="channel-text"><strong>유튜브</strong><small>오늘은 뭘 하지?</small></span>
+        </a>
+        <a class="channel-btn" href="https://www.threads.com/@bngh2000" target="_blank" rel="noopener noreferrer">
+          <span class="channel-icon th" aria-hidden="true">@</span>
+          <span class="channel-text"><strong>스레드</strong><small>@bngh2000</small></span>
+        </a>
+        <a class="channel-btn" href="https://www.youtube.com/@5funkankokugohan" target="_blank" rel="noopener noreferrer">
+          <span class="channel-icon jp" aria-hidden="true">🌏</span>
+          <span class="channel-text"><strong>일본어 유튜브</strong><small>5分韓国ごはん</small></span>
+        </a>
+      </nav>
+      <p class="footer-disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p class="footer-copy">© 오늘은 뭘 하지?</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
