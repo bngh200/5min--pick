@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "products": [
     {
       "no": "01",
@@ -154,6 +154,17 @@
       "point": "상부급수·최대 16시간 연속가습",
       "url": "https://link.coupang.com/a/jOEbcKnWEK",
       "image": "images/14.jpg"
+    },
+    {
+      "no": "15",
+      "date": "2026-12-30",
+      "category": "생활·방한",
+      "group": "생활·이동",
+      "title": "코엔차 외풍차단 창문 방풍비닐 (벨크로 부착 절단식)",
+      "price": "쿠팡에서 확인",
+      "point": "한파 대비 창틀 외풍·먼지 차단, 붙이고 자르는 방풍비닐",
+      "url": "https://link.coupang.com/a/jTwCgE1Eaq",
+      "image": "images/15.jpg"
     }
   ]
 }
