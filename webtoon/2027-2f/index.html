@@ -143,7 +143,7 @@ body[data-stage="count"] .count{opacity:1;visibility:visible;pointer-events:auto
 body[data-stage="count"] .skip-btn{opacity:1;visibility:visible}
 .skip-btn:active{transform:scale(.96)}
 
-/* ================= 3단계 : 웹툰 본편 ================= */
+/* ================= 3단계 : 선물 본편 ================= */
 .reveal{display:none;z-index:6;max-width:640px;margin:0 auto;
   padding:calc(22px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom))}
 body[data-stage="reveal"] .reveal{display:block}
@@ -165,7 +165,7 @@ body[data-stage="reveal"] .reveal{display:block}
 .reveal-from .seal{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;
   border:1.6px solid rgba(196,120,30,.8);color:#c2640f;font-family:var(--serif);font-size:.98rem;font-weight:700;line-height:1;transform:rotate(-4deg)}
 
-/* ---------- 웹툰 그림 ---------- */
+/* ---------- 선물 그림 ---------- */
 .toon{margin:20px auto 0;max-width:600px;animation:rise .95s cubic-bezier(.16,.8,.3,1) .34s both}
 .toon-frame{position:relative;border-radius:14px;overflow:hidden;background:#fffdf7;
   box-shadow:0 22px 44px rgba(90,48,12,.22), 0 3px 10px rgba(90,48,12,.12), inset 0 0 0 1px rgba(200,158,100,.4)}
@@ -273,7 +273,7 @@ body[data-stage="reveal"] .reveal{display:block}
 <section id="entry" class="stage entry" aria-labelledby="entryTitle">
   <p class="entry-kicker">2027 · 정미년 새해</p>
 
-  <button id="openBtn" class="env-btn" type="button" aria-label="눌러서 2027 새해 감사 웹툰 편지 열어 보기">
+  <button id="openBtn" class="env-btn" type="button" aria-label="눌러서 2027 새해 선물 열어 보기">
     <span class="env-halo" aria-hidden="true"></span>
     <svg class="env-svg" viewBox="0 0 240 212" aria-hidden="true" focusable="false">
       <defs>
@@ -320,25 +320,25 @@ body[data-stage="reveal"] .reveal{display:block}
     <span class="env-cta">눌러서 열어 보기 <span class="cta-star" aria-hidden="true">✦</span></span>
   </button>
 
-  <h1 id="entryTitle" class="entry-title"><span class="name">이방호</span>님이 따뜻한 새해 웹툰 편지를 보냈어요</h1>
-  <p class="entry-sub">2층 열한 분 선생님들께 드리는 작은 감사</p>
-  <p class="entry-foot">별을 누르면 5초 뒤 웹툰이 펼쳐져요</p>
+  <h1 id="entryTitle" class="entry-title"><span class="name">이방호</span>님이 따뜻한 새해 선물을 보냈어요</h1>
+  <p class="entry-sub">마음을 담아 준비한 작은 선물</p>
+  <p class="entry-foot">별을 누르면 5초 뒤 새해 선물이 펼쳐져요</p>
 </section>
 
 <!-- 2단계 : 카운트다운 -->
-<section id="count" class="stage count" aria-label="2027 새해 웹툰 카운트다운">
-  <p class="count-kicker">웹툰 편지가 열립니다</p>
+<section id="count" class="stage count" aria-label="2027 새해 선물 카운트다운">
+  <p class="count-kicker">새해 선물이 열립니다</p>
   <div class="count-num-wrap">
     <span id="countNum" class="count-num" aria-hidden="true">5</span>
   </div>
   <div class="count-dots" id="countDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 </section>
-<button id="skipBtn" class="skip-btn" type="button" aria-label="카운트다운 건너뛰고 웹툰 보기">건너뛰기 ›</button>
+<button id="skipBtn" class="skip-btn" type="button" aria-label="카운트다운 건너뛰고 선물 보기">건너뛰기 ›</button>
 
-<!-- 3단계 : 웹툰 본편 + 공유 -->
-<section id="reveal" class="stage reveal" aria-label="2027 새해 감사 웹툰">
+<!-- 3단계 : 선물 본편 + 공유 -->
+<section id="reveal" class="stage reveal" aria-label="2027 새해 선물">
   <div class="reveal-head">
-    <p class="reveal-kicker"><i aria-hidden="true">✦</i> 2층 열한 분 선생님들께 <i aria-hidden="true">✦</i></p>
+    <p class="reveal-kicker"><i aria-hidden="true">✦</i> 2027 · 새해 복 많이 받으세요 <i aria-hidden="true">✦</i></p>
     <h1 class="reveal-title">
       <span class="yr">2027년</span>
       <span class="line">새해 복 많이 받으세요!</span>
@@ -348,7 +348,7 @@ body[data-stage="reveal"] .reveal{display:block}
 
   <figure class="toon">
     <div class="toon-frame">
-      <img id="toonImg" src="./webtoon.jpg" width="576" height="1728" alt="2층 선생님들께 전하는 2027 새해 감사 웹툰 — 추위 속 커피 한 잔, 함께 일하는 선생님들, 어르신을 돌보는 손길, 그리고 새해 인사를 전하는 일곱 컷 수채화">
+      <img id="toonImg" src="./webtoon.jpg" width="576" height="1728" alt="2027 새해 인사를 전하는 일곱 컷 수채화 — 추위 속 커피 한 잔, 함께 마음을 나누는 순간, 어르신을 돌보는 손길, 그리고 새해 인사">
     </div>
   </figure>
 
@@ -358,7 +358,7 @@ body[data-stage="reveal"] .reveal{display:block}
   </div>
 
   <section class="share-card" aria-labelledby="shareTitle">
-    <h2 id="shareTitle" class="share-title">💌 내 이름으로 이 웹툰 편지 보내기</h2>
+    <h2 id="shareTitle" class="share-title">💌 내 이름으로 이 새해 선물 보내기</h2>
     <p class="share-desc">보내는 사람 이름만 바꾸면 카톡에<br>바로 붙여넣을 문구와 링크를 만들어 드려요.</p>
     <label class="sr-only" for="nameInput">보내실 분 이름</label>
     <input id="nameInput" class="share-input" type="text" enterkeyhint="done" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="보내실 분 이름 입력 (예: 이방호)">
@@ -366,14 +366,14 @@ body[data-stage="reveal"] .reveal{display:block}
 
     <div id="shareResult" class="share-result" hidden>
       <p class="result-label">✅ 카톡에 붙여넣을 문구와 링크를 복사했어요!</p>
-      <label class="sr-only" for="linkField">내 웹툰 링크</label>
+      <label class="sr-only" for="linkField">내 선물 링크</label>
       <input id="linkField" class="link-field" type="text" readonly value="">
       <div class="share-actions">
         <a id="previewLink" class="btn-ghost" href="#" target="_blank" rel="noopener">👀 내 링크 미리보기</a>
         <button id="nativeShareBtn" class="btn-gold" type="button" hidden>📤 바로 공유하기</button>
       </div>
     </div>
-    <p class="share-note">링크를 누르면 받으신 분도 5초 카운트다운과<br>새해 감사 웹툰을 바로 볼 수 있어요.</p>
+    <p class="share-note">링크를 누르면 받으신 분도 5초 카운트다운과<br>새해 선물을 바로 볼 수 있어요.</p>
   </section>
 
   <footer class="reveal-foot">
@@ -411,7 +411,7 @@ var fromClean = cleanName(fromRaw);
 var fromName = fromClean.length ? fromClean : '이방호';
 
 $('#fromName').textContent = fromName;
-$('#entryTitle').innerHTML = '<span class="name">' + esc(fromName) + '</span>님이 따뜻한 새해 웹툰 편지를 보냈어요';
+$('#entryTitle').innerHTML = '<span class="name">' + esc(fromName) + '</span>님이 따뜻한 새해 선물을 보냈어요';
 
 /* ================= 토스트 ================= */
 var toastEl = $('#toast'), toastTimer = null;
@@ -810,9 +810,9 @@ function buildLink(name){
   return baseUrl() + '?from=' + encodeURIComponent(name);
 }
 function buildText(name, url){
-  return '🎨 2층 선생님들께 전하는 2027 새해 감사 웹툰\n\n'
-       + name + '님이 보낸 따뜻한 새해 웹툰 편지예요.\n'
-       + '별을 눌러 5초 카운트다운을 열어 보세요!\n\n'
+  return '🎆 따뜻한 새해 깜짝 선물이 도착했어요 ✨\n\n'
+       + name + '님이 보낸 새해 카드예요.\n'
+       + '봉투를 눌러 5초 카운트다운을 열어 보세요!\n\n'
        + '👉 ' + url;
 }
 function copyText(text){
@@ -878,7 +878,7 @@ nativeShareBtn.addEventListener('click', function(){
   if(!navigator.share || !shareUrl) return;
   try{
     navigator.share({
-      title: '2층 선생님들께 전하는 2027 새해 감사 웹툰 🎨',
+      title: '따뜻한 새해 선물이 도착했어요 ✨',
       text: '별을 눌러 5초 카운트다운을 열어 보세요!',
       url: shareUrl
     }).catch(function(err){

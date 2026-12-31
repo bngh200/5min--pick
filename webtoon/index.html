@@ -281,7 +281,7 @@ body.playing{overflow:hidden}
 
     <div class="step">
       <label class="field-label" for="title">카드 제목 / 수신자 <small>(비우면 기본 문구)</small></label>
-      <input id="title" class="inp" type="text" maxlength="30" autocomplete="off" placeholder="2층 열한 분 선생님들께">
+      <input id="title" class="inp" type="text" maxlength="30" autocomplete="off" placeholder="예: 소중한 분께 전하는 인사">
     </div>
 
     <div class="step">
@@ -310,7 +310,7 @@ body.playing{overflow:hidden}
 
   <section class="p-entry" id="pEntry" aria-labelledby="pEntryTitle">
     <p class="p-kicker">2027 · 정미년 새해</p>
-    <button id="pOpenBtn" class="p-env" type="button" aria-label="눌러서 웹툰 깜짝 카드 열어 보기">
+    <button id="pOpenBtn" class="p-env" type="button" aria-label="눌러서 새해 깜짝 선물 열어 보기">
       <span class="env-halo" aria-hidden="true"></span>
       <svg viewBox="0 0 240 212" aria-hidden="true" focusable="false">
         <defs>
@@ -345,20 +345,20 @@ body.playing{overflow:hidden}
       </svg>
       <span class="env-cta">눌러서 열어 보기 <span aria-hidden="true" style="font-size:.92em">✦</span></span>
     </button>
-    <h1 id="pEntryTitle" class="p-entry-title"><span class="name">이방호</span>님이 따뜻한 새해 웹툰 편지를 보냈어요</h1>
-    <p id="pEntrySub" class="p-entry-sub">2층 열한 분 선생님들께 드리는 작은 감사</p>
+    <h1 id="pEntryTitle" class="p-entry-title"><span class="name">이방호</span>님이 따뜻한 새해 선물을 보냈어요</h1>
+    <p id="pEntrySub" class="p-entry-sub">마음을 담아 준비한 작은 선물</p>
   </section>
 
-  <section class="p-count" id="pCount" aria-label="웹툰 카운트다운">
-    <p class="p-count-kicker">웹툰 편지가 열립니다</p>
+  <section class="p-count" id="pCount" aria-label="새해 선물 카운트다운">
+    <p class="p-count-kicker">새해 선물이 열립니다</p>
     <div class="p-count-wrap"><span id="pCountNum" class="p-count-num" aria-hidden="true">5</span></div>
     <div class="p-dots" id="pDots" aria-hidden="true"></div>
   </section>
-  <button id="pSkipBtn" class="p-skip" type="button" aria-label="카운트다운 건너뛰고 웹툰 보기">건너뛰기 ›</button>
+  <button id="pSkipBtn" class="p-skip" type="button" aria-label="카운트다운 건너뛰고 선물 보기">건너뛰기 ›</button>
 
-  <section class="p-reveal" id="pReveal" aria-label="웹툰 카드 본편">
+  <section class="p-reveal" id="pReveal" aria-label="새해 선물 본편">
     <div class="p-reveal-head">
-      <p class="p-reveal-kicker"><i aria-hidden="true">✦</i> <span id="pRevealKicker">2층 열한 분 선생님들께</span> <i aria-hidden="true">✦</i></p>
+      <p class="p-reveal-kicker"><i aria-hidden="true">✦</i> <span id="pRevealKicker">2027 · 새해 복 많이 받으세요</span> <i aria-hidden="true">✦</i></p>
       <h1 class="p-reveal-title">
         <span class="yr">2027년</span>
         <span class="line">새해 복 많이 받으세요!</span>
@@ -814,8 +814,8 @@ function closePlayer(){
 
 /* ================= 재생 시작 ================= */
 var senderEl = $('#sender'), titleEl = $('#title'), playBtn = $('#playBtn');
-var DEFAULT_SUB = '2층 열한 분 선생님들께 드리는 작은 감사';
-var DEFAULT_KICKER = '2층 열한 분 선생님들께';
+var DEFAULT_SUB = '마음을 담아 준비한 작은 선물';
+var DEFAULT_KICKER = '2027 · 새해 복 많이 받으세요';
 var current = { name: '이방호', title: '', kicker: '', sub: '', urls: [] };
 
 function getSec(){
@@ -839,7 +839,7 @@ function openPlayer(){
   current.kicker = title || DEFAULT_KICKER;
   current.urls = files.map(function(f){ return f.url; });
 
-  $('#pEntryTitle').innerHTML = '<span class="name">' + esc(name) + '</span>님이 따뜻한 새해 웹툰 편지를 보냈어요';
+  $('#pEntryTitle').innerHTML = '<span class="name">' + esc(name) + '</span>님이 따뜻한 새해 선물을 보냈어요';
   $('#pEntrySub').textContent = current.title;
   $('#pRevealKicker').textContent = current.kicker;
   $('#pRevealFrom').textContent = name;
@@ -848,7 +848,7 @@ function openPlayer(){
   var holder = $('#pToonList');
   var html = '';
   for(var i=0;i<current.urls.length;i++){
-    html += '<figure class="toon"><div class="toon-frame"><img src="' + esc(current.urls[i]) + '" alt="웹툰 ' + (i+1) + '번째 그림"></div></figure>';
+    html += '<figure class="toon"><div class="toon-frame"><img src="' + esc(current.urls[i]) + '" alt="새해 선물 ' + (i+1) + '번째 그림"></div></figure>';
   }
   holder.innerHTML = html;
 
