@@ -66,12 +66,17 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-event
 .topbar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:flex-end;pointer-events:none;
   transition:opacity .35s ease, visibility .35s ease;
   padding:calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 0 calc(14px + env(safe-area-inset-left));}
-body[data-stage="reveal"] .topbar{opacity:0;visibility:hidden}
+body[data-stage="reveal"] .topbar{opacity:1;visibility:visible}
 .sound-btn{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 15px;border-radius:999px;
   border:1px solid rgba(255,215,120,.34);background:rgba(9,13,44,.5);color:#ffe8b0;font-size:.86rem;font-weight:700;letter-spacing:.02em;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
 .sound-btn[aria-pressed="true"]{background:rgba(255,200,90,.2);border-color:rgba(255,222,140,.75);color:#fff4d2}
 .sound-btn:active{transform:scale(.96)}
+/* 본편(밝은 배경) : 우측 상단 구석의 작은 음악 알약 버튼 (스크롤 중에도 고정) */
+body[data-stage="reveal"] .sound-btn{height:32px;padding:0 12px;gap:5px;font-size:.76rem;letter-spacing:.01em;
+  border-color:rgba(255,222,150,.55);background:rgba(64,35,12,.5);color:#fff1d2;
+  box-shadow:0 4px 12px rgba(90,48,12,.16)}
+body[data-stage="reveal"] .sound-btn[aria-pressed="true"]{background:rgba(64,35,12,.56);border-color:rgba(255,226,150,.68);color:#fff4d6}
 
 /* ================= 1단계 : 입구 ================= */
 .stage{position:relative;z-index:5}
@@ -145,7 +150,7 @@ body[data-stage="count"] .skip-btn{opacity:1;visibility:visible}
 
 /* ================= 3단계 : 선물 본편 ================= */
 .reveal{display:none;z-index:6;max-width:640px;margin:0 auto;
-  padding:calc(22px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom))}
+  padding:calc(58px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom))}
 body[data-stage="reveal"] .reveal{display:block}
 .reveal-head{text-align:center;margin:0 auto;max-width:560px}
 .reveal-head > *{animation:rise .9s cubic-bezier(.16,.8,.3,1) both}
@@ -206,7 +211,7 @@ body[data-stage="reveal"] .reveal{display:block}
   .count-num-wrap{height:40vh}
 }
 @media (min-width:700px){
-  .reveal{padding-top:30px}
+  .reveal{padding-top:calc(60px + env(safe-area-inset-top))}
   .reveal-head{margin-top:6px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -226,7 +231,7 @@ body[data-stage="reveal"] .reveal{display:block}
 
 <!-- 상단 : 소리 토글 -->
 <div class="topbar">
-  <button id="soundBtn" class="sound-btn" type="button" aria-pressed="false" aria-label="효과음 켜기/끄기"><span aria-hidden="true">🔈</span> 소리 켜기</button>
+  <button id="soundBtn" class="sound-btn" type="button" aria-pressed="true" aria-label="소리 끄기"><span aria-hidden="true">🔊</span> 소리 켜짐</button>
 </div>
 
 <!-- 1단계 : 입구 -->
@@ -319,6 +324,8 @@ body[data-stage="reveal"] .reveal{display:block}
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<audio id="bgm" src="./bgm.mp3" loop preload="auto"></audio>
+
 <script>
 (function(){
 'use strict';
@@ -358,8 +365,8 @@ function toast(msg){
   toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 3000);
 }
 
-/* ================= 사운드 (선택 · Web Audio) ================= */
-var audioCtx = null, soundOn = false;
+/* ================= 사운드 (효과음 Web Audio + 배경음악) ================= */
+var audioCtx = null, soundOn = true;   /* 기본 : 켜짐 (봉투를 누르는 순간 배경음악 재생) */
 function ensureCtx(){
   if(audioCtx) return audioCtx;
   var AC = window.AudioContext || window.webkitAudioContext;
@@ -386,16 +393,74 @@ function bell(freq, delay, dur, vol){
     o.start(t); o.stop(t + dur + 0.06);
   }
 }
+/* ---------- 배경음악 (잔잔한 연주곡 · 봉투 클릭 시 페이드인) ---------- */
+var bgm = $('#bgm');
+var BGM_VOL = 0.55, BGM_FADE_IN_MS = 1200, BGM_FADE_OUT_MS = 260;
+var bgmFadeTimer = null, opened = false;
+function fadeBgmTo(target, ms, pauseAtEnd){
+  if(!bgm) return;
+  if(bgmFadeTimer){ clearInterval(bgmFadeTimer); bgmFadeTimer = null; }
+  var from = 0;
+  try{ from = Number(bgm.volume); }catch(e){ from = 0; }
+  if(!isFinite(from) || from < 0) from = 0;
+  var dur = (ms > 0) ? ms : 1;
+  var t0 = Date.now();
+  bgmFadeTimer = setInterval(function(){
+    var k = Math.min(1, (Date.now() - t0) / dur);
+    var v = from + (target - from) * k;
+    try{ bgm.volume = Math.max(0, Math.min(1, v)); }catch(e){}
+    if(k >= 1){
+      clearInterval(bgmFadeTimer); bgmFadeTimer = null;
+      if(pauseAtEnd && bgm){ try{ bgm.pause(); }catch(e){} }
+    }
+  }, 40);
+}
+function playBgm(){
+  if(!bgm || !soundOn) return;
+  if(!bgm.paused && !bgm.ended){
+    /* 이미 흐르고 있으면(끄는 중이었더라도) 볼륨을 목표치로 되돌림 */
+    fadeBgmTo(BGM_VOL, 600, false);
+    return;
+  }
+  try{ bgm.volume = 0; }catch(e){}
+  var p = null;
+  try{ p = bgm.play(); }catch(e){ return; }
+  if(p && typeof p.then === 'function'){
+    p.then(function(){ if(soundOn) fadeBgmTo(BGM_VOL, BGM_FADE_IN_MS, false); }).catch(function(){});
+  } else {
+    fadeBgmTo(BGM_VOL, BGM_FADE_IN_MS, false);
+  }
+}
+function stopBgm(){
+  if(!bgm) return;
+  if(bgm.paused){ if(bgmFadeTimer){ clearInterval(bgmFadeTimer); bgmFadeTimer = null; } return; }
+  fadeBgmTo(0, BGM_FADE_OUT_MS, true);
+}
+
 var soundBtn = $('#soundBtn');
+function syncSoundUI(){
+  var inReveal = (stage === 'reveal');
+  soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+  if(inReveal){
+    soundBtn.innerHTML = soundOn ? '<span aria-hidden="true">🔊</span> 음악 끄기' : '<span aria-hidden="true">🔇</span> 음악 켜기';
+    soundBtn.setAttribute('aria-label', soundOn ? '음악 끄기' : '음악 켜기');
+  } else {
+    soundBtn.innerHTML = soundOn ? '<span aria-hidden="true">🔊</span> 소리 켜짐' : '<span aria-hidden="true">🔈</span> 소리 켜기';
+    soundBtn.setAttribute('aria-label', soundOn ? '소리 끄기' : '소리 켜기');
+  }
+}
 soundBtn.addEventListener('click', function(){
   soundOn = !soundOn;
-  soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
-  soundBtn.innerHTML = soundOn ? '<span aria-hidden="true">🔊</span> 소리 켜짐' : '<span aria-hidden="true">🔈</span> 소리 켜기';
+  syncSoundUI();
   if(soundOn){
     var ctx = ensureCtx();
     if(ctx && ctx.state === 'suspended'){ try{ ctx.resume(); }catch(e){} }
+    if(opened) playBgm();
     bell(880, 0, 0.7, 0.12);
-    toast('효과음을 켰어요 🎵');
+    toast(stage === 'reveal' ? '음악을 켰어요 🎵' : '소리와 음악을 켰어요 🎵');
+  } else {
+    stopBgm();
+    toast(stage === 'reveal' ? '음악을 껐어요 🔇' : '소리를 껐어요 🔇');
   }
 });
 
@@ -634,6 +699,7 @@ function setStage(s){
   stage = s;
   document.body.dataset.stage = s;
   document.documentElement.style.backgroundColor = (s === 'reveal') ? '#fbf1dd' : '#05081f';
+  if(typeof syncSoundUI === 'function') syncSoundUI();
 }
 
 function showNumber(n, idx){
@@ -654,6 +720,9 @@ function showNumber(n, idx){
 
 function startCountdown(){
   if(stage !== 'entry') return;
+  /* 봉투를 누르는 순간(사용자 제스처) 배경음악을 볼륨 0 → 0.55로 페이드인 */
+  opened = true;
+  playBgm();
   setStage('count');
   if(soundOn && audioCtx && audioCtx.state === 'suspended'){ try{ audioCtx.resume(); }catch(e){} }
   var cx = W/2, cy = H*0.47;
