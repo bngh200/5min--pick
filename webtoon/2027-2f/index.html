@@ -173,51 +173,11 @@ body[data-stage="reveal"] .reveal{display:block}
 .toon-cap{margin:12px 2px 0;text-align:center;font-size:.84rem;color:#96714a;letter-spacing:.01em;word-break:keep-all}
 
 /* ---------- 하단 버튼 ---------- */
-.actions{display:flex;gap:10px;margin:18px auto 0;max-width:600px;animation:rise .95s cubic-bezier(.16,.8,.3,1) .5s both}
-.actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:54px;padding:8px 12px;border-radius:16px;
+.actions{display:flex;justify-content:center;margin:20px auto 0;max-width:600px;animation:rise .95s cubic-bezier(.16,.8,.3,1) .5s both}
+.actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:54px;padding:8px 28px;border-radius:16px;
   font-weight:800;font-size:1rem;letter-spacing:-.01em;cursor:pointer;word-break:keep-all;transition:transform .12s ease, filter .2s}
 .actions button:active{transform:translateY(1px) scale(.992);filter:brightness(1.05)}
-.btn-home{flex:0 0 auto;padding:8px 16px;background:#fffaf0;border:2px solid #d9b777;color:#5a3a14}
-.btn-kakao{flex:1 1 auto;border:1px solid #d98212;color:#3a1c00;
-  background:linear-gradient(180deg,#ffcf5e 0%,#f6a62a 100%);box-shadow:0 10px 20px rgba(200,120,20,.3), inset 0 1px 0 rgba(255,255,255,.45)}
-
-/* ---------- 공유 카드 ---------- */
-.share-card{position:relative;margin:22px auto 0;max-width:600px;padding:22px 20px 20px;border-radius:24px;text-align:center;
-  background:linear-gradient(180deg,#fffbf2 0%,#fff3dc 100%);color:#3a2410;
-  border:1px solid rgba(210,160,84,.6);
-  box-shadow:0 22px 46px rgba(120,70,20,.16), inset 0 1px 0 rgba(255,255,255,.9);
-  animation:rise .95s cubic-bezier(.16,.8,.3,1) .62s both}
-.share-card::before{content:"";position:absolute;left:24px;right:24px;top:8px;height:1px;background:linear-gradient(90deg,rgba(210,160,84,0),rgba(210,160,84,.55),rgba(210,160,84,0))}
-.share-title{margin:0 0 8px;font-family:var(--serif);font-size:clamp(1.16rem,5.1vw,1.32rem);font-weight:800;letter-spacing:-.02em;color:#3b2210;word-break:keep-all}
-.share-desc{margin:0 0 16px;font-size:.95rem;line-height:1.62;color:#7d5c3c;font-weight:500;word-break:keep-all}
-.share-input{display:block;width:100%;height:56px;padding:0 16px;border-radius:14px;border:2px solid #e3c188;background:#fffdf8;
-  font-size:1.06rem;font-weight:700;color:#2f1c0a;outline:none;transition:border-color .2s, box-shadow .2s;text-align:center}
-.share-input::placeholder{color:#b2966f;font-weight:500;font-size:.96rem}
-.share-input:focus{border-color:#e5922a;box-shadow:0 0 0 4px rgba(245,166,35,.18)}
-.share-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;margin-top:12px;padding:10px 12px;border-radius:16px;cursor:pointer;
-  border:1px solid rgba(255,222,140,.45);color:#ffe7a9;font-weight:800;font-size:1.05rem;letter-spacing:-.01em;word-break:keep-all;
-  background:linear-gradient(180deg,#343c86 0%,#1e2460 55%,#141943 100%);
-  box-shadow:0 12px 24px rgba(18,22,66,.32), inset 0 1px 0 rgba(255,255,255,.2);transition:transform .12s ease, filter .2s}
-.share-btn:active{transform:translateY(1px) scale(.992);filter:brightness(1.08)}
-.share-result{margin-top:16px;padding-top:14px;border-top:1px dashed #ddc28e;animation:rise .5s both}
-.result-label{margin:0 0 10px;font-size:.95rem;font-weight:800;color:#1d7a41;word-break:keep-all}
-.link-field{display:block;width:100%;height:44px;padding:0 12px;border-radius:10px;border:1px solid #e3c188;background:#fff7e6;
-  font-size:.8rem;color:#795420;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;outline:none;text-overflow:ellipsis}
-.link-field:focus{border-color:#e5922a;box-shadow:0 0 0 3px rgba(245,166,35,.16)}
-.share-actions{display:flex;flex-direction:column;gap:10px;margin-top:10px}
-.share-actions > *{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:52px;padding:8px 12px;border-radius:14px;
-  font-weight:800;font-size:1rem;text-decoration:none;cursor:pointer;word-break:keep-all}
-.btn-ghost{background:#fffaf0;border:2px solid #d9b777;color:#5a3a14}
-.btn-ghost:active{background:#fff0d4}
-.btn-gold{background:linear-gradient(180deg,#ffc652 0%,#f39a20 100%);border:1px solid #d98212;color:#3a1c00;box-shadow:0 8px 18px rgba(200,120,20,.35)}
-.btn-gold:active{filter:brightness(1.06)}
-.share-note{margin:12px 0 0;font-size:.8rem;color:#a0825c;line-height:1.5;word-break:keep-all}
-
-/* ---------- 맨 아래 채널 링크 ---------- */
-.reveal-foot{margin:20px 0 0;text-align:center;animation:rise .95s cubic-bezier(.16,.8,.3,1) .74s both}
-.yt-link{display:inline-block;padding:8px 4px;font-size:.78rem;font-weight:600;letter-spacing:.01em;color:#a0825c;text-decoration:none;
-  border-bottom:1px solid rgba(160,120,80,.32)}
-.yt-link:active{color:#6b421c}
+.btn-home{background:#fffaf0;border:2px solid #d9b777;color:#5a3a14;box-shadow:0 8px 18px rgba(120,70,20,.12)}
 
 /* ================= 토스트 ================= */
 .toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));z-index:60;max-width:calc(100vw - 36px);
@@ -250,7 +210,7 @@ body[data-stage="reveal"] .reveal{display:block}
   .reveal-head{margin-top:6px}
 }
 @media (prefers-reduced-motion:reduce){
-  .env-btn,.env-halo,.env-svg,.env-cta,.env-cta::after,.env-svg .tw,.reveal-head > *,.toon,.actions,.share-card,.reveal-foot{animation:none}
+  .env-btn,.env-halo,.env-svg,.env-cta,.env-cta::after,.env-svg .tw,.reveal-head > *,.toon,.actions{animation:none}
 }
 </style>
 </head>
@@ -335,7 +295,7 @@ body[data-stage="reveal"] .reveal{display:block}
 </section>
 <button id="skipBtn" class="skip-btn" type="button" aria-label="카운트다운 건너뛰고 선물 보기">건너뛰기 ›</button>
 
-<!-- 3단계 : 선물 본편 + 공유 -->
+<!-- 3단계 : 선물 본편 -->
 <section id="reveal" class="stage reveal" aria-label="2027 새해 선물">
   <div class="reveal-head">
     <p class="reveal-kicker"><i aria-hidden="true">✦</i> 2027 · 새해 복 많이 받으세요 <i aria-hidden="true">✦</i></p>
@@ -354,31 +314,7 @@ body[data-stage="reveal"] .reveal{display:block}
 
   <div class="actions">
     <button id="homeBtn" class="btn-home" type="button">↑ 처음으로</button>
-    <button id="copyBtn" class="btn-kakao" type="button">💬 카톡에 보낼 문구 복사</button>
   </div>
-
-  <section class="share-card" aria-labelledby="shareTitle">
-    <h2 id="shareTitle" class="share-title">💌 내 이름으로 이 새해 선물 보내기</h2>
-    <p class="share-desc">보내는 사람 이름만 바꾸면 카톡에<br>바로 붙여넣을 문구와 링크를 만들어 드려요.</p>
-    <label class="sr-only" for="nameInput">보내실 분 이름</label>
-    <input id="nameInput" class="share-input" type="text" enterkeyhint="done" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="보내실 분 이름 입력 (예: 이방호)">
-    <button id="makeBtn" class="share-btn" type="button"><span aria-hidden="true">💌</span> 내 링크 만들기 &amp; 카톡 문구 복사</button>
-
-    <div id="shareResult" class="share-result" hidden>
-      <p class="result-label">✅ 카톡에 붙여넣을 문구와 링크를 복사했어요!</p>
-      <label class="sr-only" for="linkField">내 선물 링크</label>
-      <input id="linkField" class="link-field" type="text" readonly value="">
-      <div class="share-actions">
-        <a id="previewLink" class="btn-ghost" href="#" target="_blank" rel="noopener">👀 내 링크 미리보기</a>
-        <button id="nativeShareBtn" class="btn-gold" type="button" hidden>📤 바로 공유하기</button>
-      </div>
-    </div>
-    <p class="share-note">링크를 누르면 받으신 분도 5초 카운트다운과<br>새해 선물을 바로 볼 수 있어요.</p>
-  </section>
-
-  <footer class="reveal-foot">
-    <a class="yt-link" href="https://www.youtube.com/channel/UCXHka-COYltIM4-NpgI9pDA" target="_blank" rel="noopener noreferrer">▶ 오늘의 5분 장수 밥상 영상 보기</a>
-  </footer>
 </section>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -785,116 +721,6 @@ function frame(now){
   drawFx(dt);
   requestAnimationFrame(frame);
 }
-
-/* ================= 공유 기능 ================= */
-var nameInput = $('#nameInput');
-var makeBtn = $('#makeBtn');
-var shareResult = $('#shareResult');
-var linkField = $('#linkField');
-var previewLink = $('#previewLink');
-var nativeShareBtn = $('#nativeShareBtn');
-var copyBtn = $('#copyBtn');
-var lastBuiltName = '';
-var shareUrl = '', shareText = '';
-
-nameInput.value = fromName;
-
-if(navigator.share){
-  nativeShareBtn.hidden = false;
-}
-
-function baseUrl(){
-  return location.origin + location.pathname;
-}
-function buildLink(name){
-  return baseUrl() + '?from=' + encodeURIComponent(name);
-}
-function buildText(name, url){
-  return '🎆 따뜻한 새해 깜짝 선물이 도착했어요 ✨\n\n'
-       + name + '님이 보낸 새해 카드예요.\n'
-       + '봉투를 눌러 5초 카운트다운을 열어 보세요!\n\n'
-       + '👉 ' + url;
-}
-function copyText(text){
-  if(navigator.clipboard && window.isSecureContext){
-    return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
-  }
-  return Promise.resolve(legacyCopy(text));
-}
-function legacyCopy(text){
-  try{
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly','');
-    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px;';
-    document.body.appendChild(ta);
-    ta.focus(); ta.select();
-    ta.setSelectionRange(0, text.length);
-    var ok = false;
-    try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
-    document.body.removeChild(ta);
-    return ok;
-  }catch(e){ return false; }
-}
-
-function makeCard(){
-  var name = cleanName(nameInput.value);
-  if(!name){
-    toast('보내실 분 이름을 먼저 적어 주세요 ✍️');
-    try{ nameInput.focus(); }catch(e){}
-    return;
-  }
-  var url = buildLink(name);
-  var text = buildText(name, url);
-  shareUrl = url; shareText = text; lastBuiltName = name;
-  linkField.value = url;
-  previewLink.href = url;
-  shareResult.hidden = false;
-  copyText(text).then(function(ok){
-    var label = shareResult.querySelector('.result-label');
-    if(ok){
-      label.textContent = '✅ 카톡에 붙여넣을 문구와 링크를 복사했어요!';
-      toast('카톡에 붙여넣을 문구와 링크를 복사했어요! 💌');
-    } else {
-      label.textContent = '⬇️ 아래 링크를 길게 눌러 복사해 주세요';
-      toast('링크를 길게 눌러 복사해 주세요');
-      try{ linkField.focus(); linkField.select(); }catch(e){}
-    }
-    try{ shareResult.scrollIntoView({ behavior:'smooth', block:'nearest' }); }catch(e){}
-  });
-}
-makeBtn.addEventListener('click', makeCard);
-nameInput.addEventListener('keydown', function(e){
-  if(e.key === 'Enter'){ e.preventDefault(); makeCard(); }
-});
-nameInput.addEventListener('input', function(){
-  if(shareResult.hidden) return;
-  if(cleanName(nameInput.value) !== lastBuiltName){ shareResult.hidden = true; }
-});
-linkField.addEventListener('click', function(){
-  try{ linkField.select(); }catch(e){}
-});
-nativeShareBtn.addEventListener('click', function(){
-  if(!navigator.share || !shareUrl) return;
-  try{
-    navigator.share({
-      title: '따뜻한 새해 선물이 도착했어요 ✨',
-      text: '별을 눌러 5초 카운트다운을 열어 보세요!',
-      url: shareUrl
-    }).catch(function(err){
-      if(err && err.name === 'AbortError') return;
-      toast('공유 창을 열지 못했어요. 복사한 문구를 붙여넣어 주세요');
-    });
-  }catch(e){
-    toast('공유 창을 열지 못했어요. 복사한 문구를 붙여넣어 주세요');
-  }
-});
-copyBtn.addEventListener('click', function(){
-  var text = buildText(fromName, buildLink(fromName));
-  copyText(text).then(function(ok){
-    toast(ok ? '카톡에 붙여넣을 문구를 복사했어요! 💬' : '아래 공유 박스에서 링크를 길게 눌러 복사해 주세요');
-  });
-});
 
 /* ================= 시작 ================= */
 applySky();
