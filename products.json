@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "products": [
     {
       "no": "01",
@@ -187,6 +187,17 @@
       "point": "3단 연장대로 서서 하는 욕실·주방·세차 전동 청소",
       "url": "https://link.coupang.com/a/jTxLh6QBAy",
       "image": "images/17.jpg"
+    },
+    {
+      "no": "18",
+      "date": "2026-12-31",
+      "category": "욕실·보수",
+      "group": "욕실·안전",
+      "title": "위드유 셀프 타일 줄눈 보수제 은색펄 75g × 2개 (150g)",
+      "price": "10,400원",
+      "point": "수세미로 안 지워지는 욕실 줄눈 곰팡이·물때, 집에서 직접 덮어 보수",
+      "url": "https://link.coupang.com/a/jVbVjTMbQq",
+      "image": "images/18.jpg"
     }
   ]
 }
