@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 새해 깜짝 복 선물이 도착했어요 ✨</title>
+<meta name="description" content="별을 눌러 5초 카운트다운을 열어 보세요! 2027년 새해 복 많이 받으세요.">
+<meta name="theme-color" content="#05081f">
+<meta name="color-scheme" content="dark">
+<!-- Open Graph / 공유 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2027 새해 복 선물">
+<meta property="og:title" content="2027 새해 깜짝 복 선물이 도착했어요 ✨">
+<meta property="og:description" content="별을 눌러 5초 카운트다운을 열어 보세요!">
+<meta property="og:url" content="https://bngh200.github.io/5min--pick/newyear/">
+<meta property="og:image" content="https://bngh200.github.io/5min--pick/newyear/og-newyear-2027.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2027 새해 선물이 도착했어요">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 새해 깜짝 복 선물이 도착했어요 ✨">
+<meta name="twitter:description" content="별을 눌러 5초 카운트다운을 열어 보세요!">
+<meta name="twitter:image" content="https://bngh200.github.io/5min--pick/newyear/og-newyear-2027.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1040'/%3E%3Cpath d='M50 14 C54 38 62 46 86 50 C62 54 54 62 50 86 C46 62 38 54 14 50 C38 46 46 38 50 14 Z' fill='%23ffd76a'/%3E%3C/svg%3E">
+<style>
+/* ================= 기본 ================= */
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{margin:0;padding:0;background:#05081f;-webkit-text-size-adjust:100%}
+body{
+  margin:0;padding:0;min-height:100vh;min-height:100dvh;
+  background:#05081f;color:#fff6e4;
+  font-family:'Pretendard','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  --serif:'Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo','NanumMyeongjo','Batang','바탕',serif;
+}
+button,input{font-family:inherit}
+a{color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ================= 하늘 배경 ================= */
+.sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:linear-gradient(180deg,#02041a 0%,#060b2c 30%,#101546 62%,#1c1553 100%);
+}
+.sky::before{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(60% 42% at 20% 16%, rgba(126,126,255,.16), rgba(126,126,255,0) 70%),
+    radial-gradient(52% 36% at 82% 28%, rgba(255,166,120,.10), rgba(255,166,120,0) 70%);
+}
+.sky-dawn{position:absolute;inset:0;opacity:0;will-change:opacity;mix-blend-mode:screen;
+  background:radial-gradient(140% 112% at 50% 108%,
+    rgba(255,248,215,1) 0%, rgba(255,228,150,.99) 10%, rgba(255,199,112,.97) 22%,
+    rgba(255,158,92,.93) 35%, rgba(250,112,98,.82) 48%, rgba(206,86,140,.6) 62%,
+    rgba(130,70,170,.36) 76%, rgba(60,50,150,0) 92%);
+}
+.sky-sun{position:absolute;left:50%;bottom:0;width:110vmin;height:110vmin;margin-left:-55vmin;margin-bottom:-64vmin;border-radius:50%;
+  opacity:0;will-change:transform,opacity;mix-blend-mode:screen;filter:blur(10px);
+  background:radial-gradient(circle at 50% 50%, #fffef2 0%, #fff4c8 14%, #ffe08a 28%, #ffbe62 42%, rgba(255,160,80,.4) 56%, rgba(255,140,60,0) 70%);
+}
+.sky-veil{position:absolute;inset:0;opacity:0;will-change:opacity;
+  background:linear-gradient(180deg, rgba(5,6,28,.88) 0%, rgba(9,8,38,.66) 18%, rgba(14,10,44,.34) 36%, rgba(14,10,44,.08) 50%, rgba(14,10,44,0) 60%);
+}
+.sky::after{content:"";position:absolute;inset:0;z-index:6;
+  background:radial-gradient(132% 96% at 50% 46%, rgba(0,0,0,0) 44%, rgba(0,0,0,.34) 100%);
+}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#bg{z-index:1}
+#fx{z-index:2}
+
+/* ================= 상단 사운드 토글 ================= */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:flex-end;pointer-events:none;
+  padding:calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 0 calc(14px + env(safe-area-inset-left));}
+.sound-btn{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 15px;border-radius:999px;
+  border:1px solid rgba(255,215,120,.34);background:rgba(9,13,44,.5);color:#ffe8b0;font-size:.86rem;font-weight:700;letter-spacing:.02em;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.sound-btn[aria-pressed="true"]{background:rgba(255,200,90,.2);border-color:rgba(255,222,140,.75);color:#fff4d2}
+.sound-btn:active{transform:scale(.96)}
+
+/* ================= 1단계 : 입구 ================= */
+.stage{position:relative;z-index:5}
+.entry,.count{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:calc(64px + env(safe-area-inset-top)) 22px calc(30px + env(safe-area-inset-bottom));
+  transition:opacity .45s ease, visibility .45s ease;}
+.entry{opacity:0;visibility:hidden}
+body[data-stage="entry"] .entry{opacity:1;visibility:visible}
+.count{opacity:0;visibility:hidden;pointer-events:none}
+body[data-stage="count"] .count{opacity:1;visibility:visible}
+
+.entry-kicker{display:inline-flex;align-items:center;gap:12px;margin:0 0 4px;color:#ffdc8a;font-size:.86rem;font-weight:700;letter-spacing:.14em;opacity:.92}
+.entry-kicker::before,.entry-kicker::after{content:"";width:26px;height:1px}
+.entry-kicker::before{background:linear-gradient(90deg,rgba(255,215,106,0),#ffd76a)}
+.entry-kicker::after{background:linear-gradient(90deg,#ffd76a,rgba(255,215,106,0))}
+
+.pouch-btn{position:relative;display:block;width:min(62vw,256px);aspect-ratio:240/264;margin:8px auto 30px;padding:0;border:0;background:none;cursor:pointer;
+  animation:floaty 4.8s ease-in-out infinite}
+.pouch-btn:focus-visible{outline:2px solid #ffd76a;outline-offset:10px;border-radius:24px}
+.pouch-halo{position:absolute;inset:-16%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle, rgba(255,212,112,.44) 0%, rgba(255,186,74,.18) 40%, rgba(255,170,60,0) 70%);
+  animation:halo 3s ease-in-out infinite}
+.pouch-svg{position:relative;display:block;width:100%;height:100%;overflow:visible;
+  filter:drop-shadow(0 0 20px rgba(255,196,84,.5)) drop-shadow(0 16px 26px rgba(0,0,0,.5));
+  animation:glowPulse 2.8s ease-in-out infinite;transition:transform .15s ease}
+.pouch-btn:active .pouch-svg{transform:scale(.94)}
+.pouch-svg .tw{transform-box:fill-box;transform-origin:center;animation:twinkle 2.6s ease-in-out infinite}
+.pouch-svg .tw2{animation-duration:3.2s;animation-delay:-.9s}
+.pouch-svg .tw3{animation-duration:2.9s;animation-delay:-1.7s}
+.pouch-cta{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  padding:12px 22px 12px 24px;border-radius:999px;overflow:hidden;
+  background:linear-gradient(180deg,#fff3c6 0%,#ffd666 46%,#f2a72c 100%);color:#4a2504;
+  font-size:1.04rem;font-weight:900;letter-spacing:.02em;
+  box-shadow:0 10px 22px rgba(170,95,10,.5), inset 0 0 0 1px rgba(255,247,214,.75), 0 0 24px rgba(255,190,80,.5);
+  animation:ctaPulse 2.2s ease-in-out infinite}
+.pouch-cta::after{content:"";position:absolute;top:-10%;left:-70%;width:38%;height:120%;
+  background:linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.8), rgba(255,255,255,0));
+  transform:skewX(-20deg);animation:sheen 3.4s ease-in-out infinite}
+.pouch-cta .cta-star{font-size:.92em;line-height:1}
+
+.entry-title{margin:12px 0 0;font-family:var(--serif);font-weight:800;font-size:clamp(1.42rem,6.4vw,1.95rem);line-height:1.5;letter-spacing:-.015em;
+  color:#fff5db;text-shadow:0 2px 22px rgba(255,186,80,.22);word-break:keep-all;text-wrap:balance;max-width:19em}
+.entry-title .name{font-weight:900;text-shadow:none;
+  background:linear-gradient(180deg,#fff8dc 0%,#ffe28c 50%,#ffb830 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#ffd76a;
+  filter:drop-shadow(0 0 14px rgba(255,190,80,.45))}
+.entry-foot{margin:18px 0 0;font-size:.82rem;color:rgba(255,238,208,.5);letter-spacing:.02em}
+
+/* ================= 2단계 : 카운트다운 ================= */
+.count-kicker{margin:0 0 4px;font-size:.98rem;font-weight:800;letter-spacing:.16em;color:#ffdc8a;text-shadow:0 2px 14px rgba(80,30,10,.4)}
+.count-num-wrap{position:relative;display:flex;align-items:center;justify-content:center;height:min(46vh,330px);width:100%}
+.count-num{display:block;font-family:var(--serif);font-weight:900;font-size:clamp(9.5rem,44vw,17rem);line-height:1;
+  background:linear-gradient(180deg,#fffef2 0%,#ffe9a4 34%,#ffbe4c 68%,#f08c1c 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#ffd76a;
+  filter:drop-shadow(0 4px 14px rgba(70,20,20,.45)) drop-shadow(0 0 30px rgba(255,190,80,.7));
+  will-change:transform,opacity}
+.count-num.pop{animation:pop .85s cubic-bezier(.22,.7,.3,1) both}
+.count-dots{display:flex;gap:11px;margin-top:14px}
+.count-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,230,170,.24);transition:background .3s,transform .3s,box-shadow .3s}
+.count-dots i.on{background:#ffd76a;box-shadow:0 0 10px rgba(255,200,90,.85)}
+.count-dots i.now{transform:scale(1.55);background:#fff6d8}
+
+/* ================= 3단계 : 새해 인사 ================= */
+.reveal{display:none;z-index:6;max-width:560px;margin:0 auto;
+  padding:calc(58px + env(safe-area-inset-top)) 20px calc(26px + env(safe-area-inset-bottom))}
+body[data-stage="reveal"] .reveal{display:block}
+.reveal-head{text-align:center;min-height:calc(100vh - 176px);min-height:calc(100dvh - 176px)}
+.reveal-head > *{animation:rise .95s cubic-bezier(.16,.8,.3,1) both}
+.reveal-kicker{display:inline-flex;align-items:center;gap:10px;margin:0 0 10px;font-size:.88rem;font-weight:700;letter-spacing:.16em;color:#ffe0a0;text-shadow:0 2px 12px rgba(20,8,40,.55);animation-delay:.05s}
+.reveal-kicker i{font-style:normal;font-size:.8em;color:#ffd76a}
+.reveal-title{margin:0;font-family:var(--serif);font-weight:900;letter-spacing:-.02em;line-height:1.22;color:#fff8e8;word-break:keep-all;
+  text-shadow:0 3px 24px rgba(20,8,40,.6), 0 0 40px rgba(255,170,80,.2);animation-delay:.16s}
+.reveal-title .yr{display:block;font-size:clamp(2.6rem,14.5vw,4.1rem);line-height:1.12;text-shadow:none;
+  background:linear-gradient(180deg,#ffffff 0%,#fff6d4 28%,#ffe08c 62%,#ffc050 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#ffd76a;
+  filter:drop-shadow(0 4px 16px rgba(50,16,44,.5)) drop-shadow(0 0 24px rgba(255,206,110,.55))}
+.reveal-title .line{display:block;font-size:clamp(1.52rem,8vw,2.36rem);margin-top:2px;color:#fff8e8}
+.reveal-msg{margin:16px auto 0;max-width:21em;font-size:clamp(1.02rem,4.5vw,1.16rem);line-height:1.85;font-weight:500;color:#fff1d8;
+  text-shadow:0 2px 14px rgba(20,8,40,.62);word-break:keep-all;animation-delay:.42s}
+.reveal-from{margin:20px 0 0;animation-delay:.66s}
+.reveal-from .lead{display:block;font-size:.98rem;font-weight:600;letter-spacing:.06em;color:rgba(255,243,219,.9);text-shadow:0 2px 12px rgba(20,8,40,.6)}
+.reveal-from .from-row{display:inline-flex;align-items:center;gap:12px;margin-top:2px}
+.reveal-from .from-name{font-family:var(--serif);font-weight:900;font-size:clamp(2.15rem,10vw,2.9rem);line-height:1.3;letter-spacing:.01em;text-shadow:none;
+  background:linear-gradient(180deg,#ffffff 0%,#fff4cc 34%,#ffe08c 66%,#ffbe48 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#ffd76a;
+  filter:drop-shadow(0 3px 12px rgba(40,12,40,.55)) drop-shadow(0 0 20px rgba(255,206,110,.5))}
+.reveal-from .seal{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;
+  border:2px solid rgba(255,214,120,.85);color:#ffe1a0;font-family:var(--serif);font-size:1.3rem;font-weight:700;line-height:1;
+  box-shadow:0 0 14px rgba(255,190,80,.35);transform:rotate(-4deg);text-shadow:0 0 10px rgba(255,190,80,.45)}
+
+/* ---------- 공유 카드 ---------- */
+.share-card{position:relative;margin:28px 0 0;padding:22px 20px 20px;border-radius:24px;text-align:center;
+  background:linear-gradient(180deg,#fffbf2 0%,#fff4de 100%);color:#3a2410;
+  border:1px solid rgba(210,160,84,.6);
+  box-shadow:0 24px 50px rgba(18,8,40,.5), inset 0 1px 0 rgba(255,255,255,.9);
+  animation:rise .95s cubic-bezier(.16,.8,.3,1) .85s both}
+.share-card::before{content:"";position:absolute;left:24px;right:24px;top:8px;height:1px;background:linear-gradient(90deg,rgba(210,160,84,0),rgba(210,160,84,.55),rgba(210,160,84,0))}
+.share-title{margin:0 0 8px;font-family:var(--serif);font-size:clamp(1.18rem,5.2vw,1.34rem);font-weight:800;letter-spacing:-.02em;color:#3b2210;word-break:keep-all}
+.share-title .ico{font-family:inherit}
+.share-desc{margin:0 0 16px;font-size:.95rem;line-height:1.62;color:#7d5c3c;font-weight:500;word-break:keep-all}
+.share-input{display:block;width:100%;height:56px;padding:0 16px;border-radius:14px;border:2px solid #e3c188;background:#fffdf8;
+  font-size:1.06rem;font-weight:700;color:#2f1c0a;outline:none;transition:border-color .2s, box-shadow .2s;text-align:center}
+.share-input::placeholder{color:#b2966f;font-weight:500;font-size:.96rem}
+.share-input:focus{border-color:#e5922a;box-shadow:0 0 0 4px rgba(245,166,35,.18)}
+.share-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;margin-top:12px;padding:10px 12px;border-radius:16px;cursor:pointer;
+  border:1px solid rgba(255,222,140,.45);color:#ffe7a9;font-weight:800;font-size:1.05rem;letter-spacing:-.01em;word-break:keep-all;
+  background:linear-gradient(180deg,#2e367c 0%,#1b2158 55%,#12173f 100%);
+  box-shadow:0 12px 24px rgba(18,22,66,.38), inset 0 1px 0 rgba(255,255,255,.2);transition:transform .12s ease, filter .2s}
+.share-btn:active{transform:translateY(1px) scale(.992);filter:brightness(1.08)}
+.share-result{margin-top:16px;padding-top:14px;border-top:1px dashed #ddc28e;animation:rise .5s both}
+.result-label{margin:0 0 10px;font-size:.95rem;font-weight:800;color:#1d7a41;word-break:keep-all}
+.link-field{display:block;width:100%;height:44px;padding:0 12px;border-radius:10px;border:1px solid #e3c188;background:#fff7e6;
+  font-size:.8rem;color:#795420;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;outline:none;text-overflow:ellipsis}
+.link-field:focus{border-color:#e5922a;box-shadow:0 0 0 3px rgba(245,166,35,.16)}
+.share-actions{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.share-actions > *{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:52px;padding:8px 12px;border-radius:14px;
+  font-weight:800;font-size:1rem;text-decoration:none;cursor:pointer;word-break:keep-all}
+.btn-ghost{background:#fffaf0;border:2px solid #d9b777;color:#5a3a14}
+.btn-ghost:active{background:#fff0d4}
+.btn-gold{background:linear-gradient(180deg,#ffc652 0%,#f39a20 100%);border:1px solid #d98212;color:#3a1c00;box-shadow:0 8px 18px rgba(200,120,20,.35)}
+.btn-gold:active{filter:brightness(1.06)}
+.share-note{margin:12px 0 0;font-size:.8rem;color:#a0825c;line-height:1.5;word-break:keep-all}
+
+/* ---------- 하단 채널 링크 ---------- */
+.reveal-foot{margin:22px 0 0;text-align:center;animation:rise .95s cubic-bezier(.16,.8,.3,1) 1.05s both}
+.yt-link{display:inline-block;padding:8px 4px;font-size:.86rem;font-weight:600;letter-spacing:.01em;color:rgba(255,243,215,.82);text-decoration:none;
+  border-bottom:1px solid rgba(255,230,170,.3);text-shadow:0 1px 8px rgba(20,8,40,.5)}
+.yt-link:active{color:#ffe9b6}
+
+/* ================= 토스트 ================= */
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));z-index:60;max-width:calc(100vw - 36px);
+  padding:13px 20px;border-radius:999px;text-align:center;word-break:keep-all;
+  background:rgba(14,13,38,.94);border:1px solid rgba(255,215,120,.6);color:#ffefc4;font-size:.95rem;font-weight:700;
+  box-shadow:0 14px 34px rgba(0,0,0,.5);
+  opacity:0;transform:translate(-50%,14px);pointer-events:none;transition:opacity .25s ease, transform .25s ease}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ================= 애니메이션 ================= */
+@keyframes floaty{0%,100%{transform:translateY(-5px)}50%{transform:translateY(7px)}}
+@keyframes halo{0%,100%{opacity:.7;transform:scale(.97)}50%{opacity:1;transform:scale(1.05)}}
+@keyframes glowPulse{0%,100%{filter:drop-shadow(0 0 16px rgba(255,196,84,.42)) drop-shadow(0 16px 26px rgba(0,0,0,.5))}
+  50%{filter:drop-shadow(0 0 30px rgba(255,206,100,.78)) drop-shadow(0 16px 26px rgba(0,0,0,.5))}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes ctaPulse{0%,100%{box-shadow:0 10px 22px rgba(170,95,10,.5), inset 0 0 0 1px rgba(255,247,214,.75), 0 0 20px rgba(255,190,80,.42)}
+  50%{box-shadow:0 10px 26px rgba(170,95,10,.55), inset 0 0 0 1px rgba(255,247,214,.85), 0 0 42px rgba(255,204,96,.85)}}
+@keyframes sheen{0%,52%{left:-70%}100%{left:130%}}
+@keyframes pop{0%{transform:scale(.34);opacity:0}16%{transform:scale(1.16);opacity:1}36%{transform:scale(1);opacity:1}84%{transform:scale(1.03);opacity:1}100%{transform:scale(1.28);opacity:0}}
+@keyframes rise{0%{opacity:0;transform:translateY(26px)}100%{opacity:1;transform:translateY(0)}}
+
+/* ================= 화면 높이 보정 ================= */
+@media (max-height:660px){
+  .pouch-btn{width:min(50vw,210px);margin-bottom:26px}
+  .entry-title{font-size:clamp(1.3rem,5.8vw,1.7rem)}
+  .count-num-wrap{height:40vh}
+  .reveal{padding-top:calc(54px + env(safe-area-inset-top))}
+  .reveal-head{min-height:calc(100vh - 162px);min-height:calc(100dvh - 162px)}
+}
+@media (min-width:700px){
+  .reveal{padding-top:76px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pouch-btn,.pouch-halo,.pouch-svg,.pouch-cta,.pouch-cta::after,.pouch-svg .tw{animation:none}
+}
+</style>
+</head>
+<body data-stage="entry">
+
+<!-- 배경 : 밤하늘 → 일출 -->
+<div class="sky" aria-hidden="true">
+  <div class="sky-dawn" id="skyDawn"></div>
+  <div class="sky-sun" id="skySun"></div>
+  <div class="sky-veil" id="skyVeil"></div>
+</div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<!-- 상단 : 소리 토글 -->
+<div class="topbar">
+  <button id="soundBtn" class="sound-btn" type="button" aria-pressed="false" aria-label="효과음 켜기/끄기"><span aria-hidden="true">🔈</span> 소리 켜기</button>
+</div>
+
+<!-- 1단계 : 입구 -->
+<section id="entry" class="stage entry" aria-labelledby="entryTitle">
+  <p class="entry-kicker">2027 · 정미년 새해</p>
+
+  <button id="openBtn" class="pouch-btn" type="button" aria-label="눌러서 2027 새해 복 선물 열어 보기">
+    <span class="pouch-halo" aria-hidden="true"></span>
+    <svg class="pouch-svg" viewBox="0 0 240 264" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="gBody" x1="0" y1="0" x2="0.35" y2="1">
+          <stop offset="0" stop-color="#fff6cf"/>
+          <stop offset="0.22" stop-color="#ffe08a"/>
+          <stop offset="0.5" stop-color="#ffbf49"/>
+          <stop offset="0.78" stop-color="#e89425"/>
+          <stop offset="1" stop-color="#b06614"/>
+        </linearGradient>
+        <linearGradient id="gMouth" x1="0" y1="0" x2="0.2" y2="1">
+          <stop offset="0" stop-color="#ffefb8"/>
+          <stop offset="0.55" stop-color="#f8bb44"/>
+          <stop offset="1" stop-color="#cf8320"/>
+        </linearGradient>
+        <linearGradient id="gRibbon" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff2c4"/>
+          <stop offset="0.45" stop-color="#f5b63c"/>
+          <stop offset="1" stop-color="#b9731a"/>
+        </linearGradient>
+        <radialGradient id="gShine" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0.78"/>
+          <stop offset="0.55" stop-color="#fff6d0" stop-opacity="0.28"/>
+          <stop offset="1" stop-color="#fff6d0" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="gShade" cx="0.5" cy="1" r="0.9">
+          <stop offset="0" stop-color="#7a3f08" stop-opacity="0.4"/>
+          <stop offset="0.55" stop-color="#7a3f08" stop-opacity="0.12"/>
+          <stop offset="1" stop-color="#7a3f08" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <!-- 주머니 아가리 -->
+      <path d="M70 78 C64 64 54 52 44 44 C76 24 164 24 196 44 C186 52 176 64 170 78 C150 68 90 68 70 78 Z" fill="url(#gMouth)" stroke="#b8741c" stroke-opacity=".35" stroke-width="1.4"/>
+      <path d="M58 46 C88 33 152 33 182 46" fill="none" stroke="#fff6d2" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+      <!-- 주머니 몸통 -->
+      <path d="M70 78 C46 102 26 134 26 168 C26 210 68 238 120 238 C172 238 214 210 214 168 C214 134 194 102 170 78 C150 70 90 70 70 78 Z" fill="url(#gBody)" stroke="#a35f10" stroke-opacity=".45" stroke-width="1.5"/>
+      <path d="M70 78 C46 102 26 134 26 168 C26 210 68 238 120 238 C172 238 214 210 214 168 C214 134 194 102 170 78 C150 70 90 70 70 78 Z" fill="url(#gShade)"/>
+      <ellipse cx="80" cy="142" rx="20" ry="50" transform="rotate(22 80 142)" fill="url(#gShine)"/>
+      <!-- 금띠 -->
+      <path d="M58 74 C90 84 150 84 182 74 L180 90 C150 100 90 100 60 90 Z" fill="url(#gRibbon)" stroke="#9c5c12" stroke-opacity=".4" stroke-width="1.2"/>
+      <!-- 복 福 문양 -->
+      <circle cx="124" cy="174" r="37" fill="#8a4410" fill-opacity=".16" stroke="#fff1c4" stroke-opacity=".55" stroke-width="2"/>
+      <text x="124" y="192" text-anchor="middle" font-size="50" font-weight="700" fill="#8a4410" fill-opacity=".82" font-family="'Noto Serif CJK KR','Noto Serif KR','Nanum Myeongjo',serif">福</text>
+      <!-- 리본 매듭 -->
+      <path d="M120 82 C109 62 84 60 86 79 C88 94 111 93 120 82 Z" fill="url(#gRibbon)" stroke="#9c5c12" stroke-opacity=".45" stroke-width="1.3"/>
+      <path d="M120 82 C131 62 156 60 154 79 C152 94 129 93 120 82 Z" fill="url(#gRibbon)" stroke="#9c5c12" stroke-opacity=".45" stroke-width="1.3"/>
+      <path d="M117 86 C112 104 104 116 94 128" fill="none" stroke="url(#gRibbon)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M123 86 C128 104 136 116 146 128" fill="none" stroke="url(#gRibbon)" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="120" cy="82" r="8" fill="url(#gRibbon)" stroke="#9c5c12" stroke-opacity=".5" stroke-width="1.2"/>
+      <!-- 반짝이 -->
+      <g fill="#fff6d5">
+        <path class="tw tw1" d="M34 40 C36 48 38 50 46 52 C38 54 36 56 34 64 C32 56 30 54 22 52 C30 50 32 48 34 40 Z"/>
+        <path class="tw tw2" d="M210 96 C211.5 102 213 103.5 219 105 C213 106.5 211.5 108 210 114 C208.5 108 207 106.5 201 105 C207 103.5 208.5 102 210 96 Z"/>
+        <path class="tw tw3" d="M204 32 C205.3 37 206.5 38.2 211.5 39.5 C206.5 40.8 205.3 42 204 47 C202.7 42 201.5 40.8 196.5 39.5 C201.5 38.2 202.7 37 204 32 Z"/>
+      </g>
+    </svg>
+    <span class="pouch-cta">눌러서 열어 보기 <span class="cta-star" aria-hidden="true">✦</span></span>
+  </button>
+
+  <h1 id="entryTitle" class="entry-title">따뜻한 새해 복 선물이<br>도착했어요</h1>
+</section>
+
+<!-- 2단계 : 카운트다운 -->
+<section id="count" class="stage count" aria-label="2027 새해 카운트다운">
+  <p class="count-kicker">2027 새해가 열립니다</p>
+  <div class="count-num-wrap">
+    <span id="countNum" class="count-num" aria-hidden="true">5</span>
+  </div>
+  <div class="count-dots" id="countDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+
+<!-- 3·4단계 : 새해 인사 + 공유 -->
+<section id="reveal" class="stage reveal" aria-label="2027년 새해 인사">
+  <div class="reveal-head">
+    <p class="reveal-kicker"><i aria-hidden="true">✦</i> 2027 · 정미년 새해 <i aria-hidden="true">✦</i></p>
+    <h1 class="reveal-title">
+      <span class="yr">2027년</span>
+      <span class="line">새해 복 많이 받으세요!</span>
+    </h1>
+    <p class="reveal-msg">올 한 해도 건강하시고,<br>매일 따뜻한 밥 한 끼와 함께<br>웃는 날만 가득하시길 바랍니다.</p>
+    <p class="reveal-from">
+      <span class="lead">사랑과 마음을 담아,</span>
+      <span class="from-row"><strong id="fromName" class="from-name">이방호</strong><span class="seal" aria-hidden="true">福</span></span>
+    </p>
+  </div>
+
+  <section class="share-card" aria-labelledby="shareTitle">
+    <h2 id="shareTitle" class="share-title">💌 내 이름으로 새해 카드 보내기</h2>
+    <p class="share-desc">이름만 적으면 카톡에 바로 붙여넣을<br>초대 문구와 링크를 만들어 드려요.</p>
+    <label class="sr-only" for="nameInput">보내실 분 이름</label>
+    <input id="nameInput" class="share-input" type="text" enterkeyhint="done" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="보내실 분 이름 입력 (예: 이방호)">
+    <button id="makeBtn" class="share-btn" type="button"><span aria-hidden="true">💌</span> 내 카드 만들기 &amp; 카톡 문구 복사</button>
+
+    <div id="shareResult" class="share-result" hidden>
+      <p class="result-label">✅ 카톡에 붙여넣을 문구와 링크를 복사했어요!</p>
+      <label class="sr-only" for="linkField">내 카드 링크</label>
+      <input id="linkField" class="link-field" type="text" readonly value="">
+      <div class="share-actions">
+        <a id="previewLink" class="btn-ghost" href="#" target="_blank" rel="noopener">👀 내 카드 미리보기</a>
+        <button id="nativeShareBtn" class="btn-gold" type="button" hidden>📤 바로 공유하기</button>
+      </div>
+    </div>
+    <p class="share-note">링크를 누르면 받으신 분도 5초 카운트다운과<br>새해 인사를 바로 볼 수 있어요.</p>
+  </section>
+
+  <footer class="reveal-foot">
+    <a class="yt-link" href="https://www.youtube.com/channel/UCXHka-COYltIM4-NpgI9pDA" target="_blank" rel="noopener noreferrer">▶ 오늘의 5분 장수 밥상 영상 보기</a>
+  </footer>
+</section>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= 공통 유틸 ================= */
+var $ = function(s){ return document.querySelector(s); };
+var TAU = Math.PI * 2;
+function rand(a,b){ return a + Math.random()*(b-a); }
+function pick(arr){ return arr[(Math.random()*arr.length)|0]; }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+
+function cleanName(raw){
+  if(raw == null) return '';
+  var s = String(raw);
+  s = s.replace(/[\u0000-\u001f\u007f<>"'`&\\\/]/g, '');
+  s = s.replace(/\s+/g, ' ').trim();
+  if(s.length > 16) s = s.slice(0, 16);
+  return s;
+}
+
+/* ================= 보낸 사람 (?from=) ================= */
+var params = new URLSearchParams(location.search);
+var fromRaw = params.get('from') || '';
+if(/%[0-9A-Fa-f]{2}/.test(fromRaw)){ try{ fromRaw = decodeURIComponent(fromRaw); }catch(e){} }
+var fromClean = cleanName(fromRaw);
+var hasFrom = fromClean.length > 0;
+var fromName = hasFrom ? fromClean : '이방호';
+
+$('#fromName').textContent = fromName;
+var entryTitleEl = $('#entryTitle');
+if(hasFrom){
+  entryTitleEl.innerHTML = '<span class="name">' + esc(fromName) + '</span>님이 2027 새해 복 선물을 보냈어요';
+} else {
+  entryTitleEl.innerHTML = '따뜻한 새해 복 선물이<br>도착했어요';
+}
+
+/* ================= 토스트 ================= */
+var toastEl = $('#toast'), toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 3000);
+}
+
+/* ================= 사운드 (선택 · Web Audio) ================= */
+var audioCtx = null, soundOn = false;
+function ensureCtx(){
+  if(audioCtx) return audioCtx;
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC) return null;
+  try{ audioCtx = new AC(); }catch(e){ audioCtx = null; }
+  return audioCtx;
+}
+function bell(freq, delay, dur, vol){
+  if(!soundOn) return;
+  var ctx = ensureCtx(); if(!ctx) return;
+  var t = ctx.currentTime + (delay || 0);
+  var out = ctx.createGain();
+  out.gain.setValueAtTime(0.0001, t);
+  out.gain.exponentialRampToValueAtTime(vol, t + 0.014);
+  out.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  out.connect(ctx.destination);
+  var partials = [[1,1],[2.01,0.4],[2.76,0.2],[4.1,0.08]];
+  for(var i=0;i<partials.length;i++){
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = freq * partials[i][0];
+    g.gain.value = partials[i][1];
+    o.connect(g); g.connect(out);
+    o.start(t); o.stop(t + dur + 0.06);
+  }
+}
+var soundBtn = $('#soundBtn');
+soundBtn.addEventListener('click', function(){
+  soundOn = !soundOn;
+  soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+  soundBtn.innerHTML = soundOn ? '<span aria-hidden="true">🔊</span> 소리 켜짐' : '<span aria-hidden="true">🔈</span> 소리 켜기';
+  if(soundOn){
+    var ctx = ensureCtx();
+    if(ctx && ctx.state === 'suspended'){ try{ ctx.resume(); }catch(e){} }
+    bell(880, 0, 0.7, 0.12);
+    toast('효과음을 켰어요 🎵');
+  }
+});
+
+/* ================= 캔버스 · 파티클 엔진 ================= */
+var bgCanvas = $('#bg'), fxCanvas = $('#fx');
+var bgc = bgCanvas.getContext('2d'), fxc = fxCanvas.getContext('2d');
+var W = 0, H = 0, DPR = 1;
+var stars = [], dust = [];
+var particles = [], flashes = [], rockets = [];
+
+var GOLD = ['#ffe9a8','#ffd76a','#ffc14d','#ffb347','#fff3c9','#ffcf8a'];
+var PALETTES = [
+  ['#ffe9a8','#ffd76a','#ffc14d','#ffb347','#fff3c9'],
+  ['#ffe3b0','#ffb86b','#ff9a5c','#ffd08a','#fff0d0'],
+  ['#fff1c9','#ffd9a0','#ffc2a8','#ffe27a','#ffb68a'],
+  ['#ffd76a','#ff7d6b','#ffb347','#ffe9a8','#ffb7c9']
+];
+var STAR_COLORS = ['#fff8e6','#ffe9b8','#d6e2ff','#ffdba6','#ffffff'];
+
+function initStars(){
+  var n = Math.round(Math.min(150, Math.max(70, (W*H)/5200)));
+  stars = [];
+  for(var i=0;i<n;i++){
+    var big = Math.random() < 0.08;
+    stars.push({
+      x: Math.random()*W, y: Math.random()*H*0.94,
+      r: big ? rand(1.5,2.3) : rand(0.5,1.3),
+      a: rand(0.3,0.95), tw: rand(0.5,2.1), ph: rand(0,TAU),
+      c: pick(STAR_COLORS), big: big
+    });
+  }
+  dust = [];
+  var dn = W < 420 ? 26 : 42;
+  for(var j=0;j<dn;j++) dust.push(makeDust(true));
+}
+function makeDust(anywhere){
+  return { x: rand(0,W), y: anywhere ? rand(0,H) : H + rand(0,40), r: rand(0.9,2.4), sp: rand(5,20),
+           sway: rand(6,20), ph: rand(0,TAU), tw: rand(0.8,2.4), a: rand(0.25,0.8) };
+}
+
+function resize(){
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var w = window.innerWidth, h = window.innerHeight;
+  if(w === W && h === H && dpr === DPR) return;
+  W = w; H = h; DPR = dpr;
+  [bgCanvas, fxCanvas].forEach(function(c){
+    c.width = Math.round(W*DPR); c.height = Math.round(H*DPR);
+    c.style.width = W + 'px'; c.style.height = H + 'px';
+  });
+  bgc.setTransform(DPR,0,0,DPR,0,0);
+  fxc.setTransform(DPR,0,0,DPR,0,0);
+  fxc.clearRect(0,0,W,H);
+  initStars();
+}
+
+/* ---- 발사/폭발 ---- */
+function spawnBurst(x, y, opts){
+  opts = opts || {};
+  var count = opts.count || 46;
+  var power = opts.power || 1;
+  var palette = opts.palette || GOLD;
+  var i, ang, spd;
+  var fk = opts.flash == null ? 1 : opts.flash;
+  flashes.push({ x:x, y:y, r0: 8 + 14*power*fk, r1: (70 + 55*power)*fk, life:0, max: 0.42 + 0.1*power, k: fk });
+  for(i=0;i<count;i++){
+    ang = rand(0, TAU);
+    spd = rand(60, 300) * power * rand(0.55, 1);
+    particles.push({
+      x:x, y:y, px:x, py:y,
+      vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd,
+      life:0, max: rand(0.75, 1.6) * (opts.lifeK || 1),
+      size: rand(1.1, 2.6) * Math.sqrt(power),
+      color: palette[(Math.random()*palette.length)|0],
+      drag: 0.92, grav: 55 + 55*Math.random(),
+      line: false
+    });
+  }
+}
+function spawnRays(x, y, count, power){
+  for(var i=0;i<count;i++){
+    var ang = rand(0, TAU), spd = rand(240, 520) * power;
+    particles.push({
+      x:x, y:y, px:x, py:y,
+      vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd,
+      life:0, max: rand(0.42, 0.8), size: rand(1.4, 3),
+      color: '#ffe7a6', drag: 0.94, grav: 0, line: true
+    });
+  }
+}
+function launchRocket(){
+  var targetY = rand(H*0.10, H*0.42);
+  var g = 300;
+  var tUp = Math.sqrt(2*(H - targetY)/g);
+  var x0 = rand(W*0.12, W*0.88);
+  rockets.push({ x:x0, y:H+8, px:x0, py:H+8, vx: rand(-28,28), vy: -g*tUp, targetY: targetY, grav: g,
+                 color: pick(GOLD), palette: pick(PALETTES) });
+}
+function explodeRocket(r){
+  var power = rand(0.82, 1.25);
+  spawnBurst(r.x, r.y, { count: Math.round(rand(56, 92)), power: power, lifeK: rand(1.1, 1.5), palette: r.palette, flash: 0.5 });
+  spawnRays(r.x, r.y, 10, power*0.9);
+}
+
+/* ---- 그리기 : 밤하늘 ---- */
+var T = 0, dawn = 0, dawnTarget = 0;
+var skyDawnEl = $('#skyDawn'), skySunEl = $('#skySun'), skyVeilEl = $('#skyVeil');
+function applySky(){
+  skyDawnEl.style.opacity = dawn.toFixed(3);
+  var sa = Math.max(0, Math.min(1, (dawn - 0.3) / 0.7));
+  skySunEl.style.opacity = (sa * 0.95).toFixed(3);
+  skySunEl.style.transform = 'translate3d(0,' + ((1 - sa) * -34).toFixed(2) + 'vmin,0)';
+  skyVeilEl.style.opacity = (dawn * 0.92).toFixed(3);
+}
+function drawBg(){
+  bgc.clearRect(0,0,W,H);
+  var starFade = 1 - Math.min(1, dawn * 1.2);
+  if(starFade > 0.02){
+    for(var i=0;i<stars.length;i++){
+      var s = stars[i];
+      var tw = 0.55 + 0.45*Math.sin(T*s.tw + s.ph);
+      var a = s.a * tw * starFade;
+      bgc.globalAlpha = a;
+      bgc.fillStyle = s.c;
+      if(s.big){
+        bgc.beginPath(); bgc.arc(s.x, s.y, s.r, 0, TAU); bgc.fill();
+        bgc.globalAlpha = a*0.55;
+        bgc.strokeStyle = s.c; bgc.lineWidth = 1;
+        var L = s.r*4.2;
+        bgc.beginPath();
+        bgc.moveTo(s.x-L, s.y); bgc.lineTo(s.x+L, s.y);
+        bgc.moveTo(s.x, s.y-L); bgc.lineTo(s.x, s.y+L);
+        bgc.stroke();
+      } else {
+        bgc.fillRect(s.x - s.r, s.y - s.r, s.r*2, s.r*2);
+      }
+    }
+  }
+  // 금빛 별가루 (떠오르는 먼지)
+  if(dawn < 0.96){
+    var da = 1 - dawn;
+    bgc.globalCompositeOperation = 'lighter';
+    for(var j=0;j<dust.length;j++){
+      var d = dust[j];
+      d.y -= d.sp * dtLast; d.ph += dtLast * 0.8;
+      d.x += Math.sin(d.ph) * d.sway * dtLast;
+      if(d.y < -12 || d.x < -20 || d.x > W+20){ dust[j] = makeDust(false); continue; }
+      var ta = d.a * (0.55 + 0.45*Math.sin(T*d.tw + d.ph)) * da;
+      bgc.globalAlpha = Math.max(0, ta*0.16);
+      bgc.fillStyle = '#ffd27a';
+      bgc.beginPath(); bgc.arc(d.x, d.y, d.r*3.2, 0, TAU); bgc.fill();
+      bgc.globalAlpha = Math.max(0, ta);
+      bgc.fillStyle = '#ffedbe';
+      bgc.beginPath(); bgc.arc(d.x, d.y, d.r, 0, TAU); bgc.fill();
+    }
+    bgc.globalCompositeOperation = 'source-over';
+  }
+  bgc.globalAlpha = 1;
+}
+
+/* ---- 그리기 : 불꽃 ---- */
+function drawFx(dt){
+  var fadeA = 1 - Math.pow(0.86, Math.min(dt, 0.05) * 60);
+  fxc.globalCompositeOperation = 'destination-out';
+  fxc.fillStyle = 'rgba(0,0,0,' + fadeA.toFixed(3) + ')';
+  fxc.fillRect(0,0,W,H);
+  fxc.globalCompositeOperation = 'lighter';
+  fxc.lineCap = 'round';
+
+  var i, p;
+  // 로켓
+  for(i=rockets.length-1;i>=0;i--){
+    var r = rockets[i];
+    r.px = r.x; r.py = r.y;
+    r.vy += r.grav * dt; r.x += r.vx * dt; r.y += r.vy * dt;
+    fxc.globalAlpha = 0.2; fxc.strokeStyle = r.color; fxc.lineWidth = 5;
+    fxc.beginPath(); fxc.moveTo(r.px, r.py + 6); fxc.lineTo(r.x, r.y); fxc.stroke();
+    fxc.globalAlpha = 0.8; fxc.lineWidth = 1.8;
+    fxc.beginPath(); fxc.moveTo(r.px, r.py); fxc.lineTo(r.x, r.y); fxc.stroke();
+    if(r.vy > -24 || r.y <= r.targetY){ explodeRocket(r); rockets.splice(i,1); }
+  }
+  // 반짝이 · 빛줄기
+  for(i=particles.length-1;i>=0;i--){
+    p = particles[i];
+    p.life += dt;
+    if(p.life >= p.max){ particles.splice(i,1); continue; }
+    p.px = p.x; p.py = p.y;
+    var dk = Math.pow(p.drag, dt*60);
+    p.vx *= dk; p.vy = p.vy*dk + p.grav*dt;
+    p.x += p.vx*dt; p.y += p.vy*dt;
+    var k = 1 - p.life/p.max;
+    var a = Math.min(1, k*1.7);
+    fxc.strokeStyle = p.color;
+    fxc.globalAlpha = a*0.32; fxc.lineWidth = p.size*2.4;
+    fxc.beginPath(); fxc.moveTo(p.px, p.py); fxc.lineTo(p.x, p.y); fxc.stroke();
+    fxc.globalAlpha = a; fxc.lineWidth = p.size*0.85;
+    fxc.beginPath(); fxc.moveTo(p.px, p.py); fxc.lineTo(p.x, p.y); fxc.stroke();
+    if(!p.line){
+      fxc.globalAlpha = a*0.9; fxc.fillStyle = '#fff7da';
+      fxc.beginPath(); fxc.arc(p.x, p.y, p.size*0.8, 0, TAU); fxc.fill();
+    }
+  }
+  // 섬광
+  for(i=flashes.length-1;i>=0;i--){
+    var f = flashes[i];
+    f.life += dt;
+    if(f.life >= f.max){ flashes.splice(i,1); continue; }
+    var fk = f.life / f.max;
+    var ease = 1 - Math.pow(1-fk, 3);
+    var fr = f.r0 + (f.r1 - f.r0)*ease;
+    var fa = Math.pow(1-fk, 1.6) * f.k;
+    var grad = fxc.createRadialGradient(f.x, f.y, 0, f.x, f.y, fr);
+    grad.addColorStop(0, 'rgba(255,250,226,' + (fa*0.85).toFixed(3) + ')');
+    grad.addColorStop(0.35, 'rgba(255,216,130,' + (fa*0.32).toFixed(3) + ')');
+    grad.addColorStop(1, 'rgba(255,180,90,0)');
+    fxc.globalAlpha = 1; fxc.fillStyle = grad;
+    fxc.beginPath(); fxc.arc(f.x, f.y, fr, 0, TAU); fxc.fill();
+  }
+  fxc.globalAlpha = 1;
+  fxc.globalCompositeOperation = 'source-over';
+}
+
+/* ================= 단계 진행 ================= */
+var stage = 'entry';
+var countTimer = null;
+var revealStart = 0, rocketTimer = 0;
+var dtLast = 0.016;
+var countNumEl = $('#countNum');
+var dots = document.querySelectorAll('#countDots i');
+var openBtn = $('#openBtn');
+
+function setStage(s){
+  stage = s;
+  document.body.dataset.stage = s;
+}
+
+function showNumber(n){
+  countNumEl.textContent = n;
+  countNumEl.classList.remove('pop');
+  void countNumEl.offsetWidth;
+  countNumEl.classList.add('pop');
+  var k = 5 - n; // 0..4
+  for(var i=0;i<dots.length;i++){
+    dots[i].classList.toggle('on', i < k);
+    dots[i].classList.toggle('now', i === k);
+  }
+  var cx = W/2, cy = H*0.47;
+  spawnBurst(cx, cy, { count: 24 + k*14, power: 0.66 + k*0.26, lifeK: 0.85 + k*0.14 });
+  spawnRays(cx, cy, 12 + k*7, 0.55 + k*0.16);
+  dawnTarget = [0.12, 0.28, 0.46, 0.64, 0.82][k];
+  bell([523.25, 587.33, 659.25, 783.99, 880.0][k], 0, 0.9, 0.16);
+}
+
+function startCountdown(){
+  if(stage !== 'entry') return;
+  setStage('count');
+  if(soundOn && audioCtx && audioCtx.state === 'suspended'){ try{ audioCtx.resume(); }catch(e){} }
+  var cx = W/2, cy = H*0.47;
+  spawnRays(cx, cy, 22, 0.5);
+  spawnBurst(cx, cy, { count: 26, power: 0.55, lifeK: 0.8 });
+  bell(392, 0, 0.5, 0.12);
+  var n = 5;
+  showNumber(n);
+  countTimer = setInterval(function(){
+    n--;
+    if(n >= 1){ showNumber(n); }
+    else {
+      clearInterval(countTimer); countTimer = null;
+      startReveal();
+    }
+  }, 850);
+}
+
+function startReveal(){
+  setStage('reveal');
+  dawnTarget = 1;
+  revealStart = performance.now();
+  rocketTimer = 0.2;
+  try{ window.scrollTo(0,0); }catch(e){}
+  // 피날레
+  spawnBurst(W*0.50, H*0.25, { count: 120, power: 1.7, lifeK: 1.55, palette: PALETTES[0], flash: 0.6 });
+  spawnBurst(W*0.20, H*0.19, { count: 70, power: 1.2, lifeK: 1.4, palette: PALETTES[1], flash: 0.5 });
+  spawnBurst(W*0.80, H*0.21, { count: 70, power: 1.2, lifeK: 1.4, palette: PALETTES[2], flash: 0.5 });
+  spawnRays(W*0.50, H*0.44, 44, 1.35);
+  bell(523.25, 0.00, 2.0, 0.16);
+  bell(659.25, 0.09, 2.0, 0.15);
+  bell(783.99, 0.18, 2.0, 0.15);
+  bell(1046.5, 0.27, 2.2, 0.16);
+  bell(1318.5, 0.36, 2.4, 0.14);
+}
+
+openBtn.addEventListener('click', startCountdown);
+
+/* ================= 메인 루프 ================= */
+var lastT = performance.now();
+function frame(now){
+  var dt = (now - lastT) / 1000;
+  lastT = now;
+  if(dt > 0.05) dt = 0.05;
+  if(dt < 0) dt = 0;
+  dtLast = dt;
+  T += dt;
+
+  if(Math.abs(dawnTarget - dawn) > 0.0015){
+    dawn += (dawnTarget - dawn) * (1 - Math.exp(-dt*2.2));
+    if(Math.abs(dawnTarget - dawn) <= 0.0015) dawn = dawnTarget;
+    applySky();
+  }
+
+  drawBg();
+  drawFx(dt);
+
+  if(stage === 'reveal'){
+    rocketTimer -= dt;
+    if(rocketTimer <= 0){
+      launchRocket();
+      if(Math.random() < 0.4) launchRocket();
+      var elapsed = (now - revealStart) / 1000;
+      rocketTimer = elapsed < 12 ? rand(0.5, 0.85) : (elapsed < 26 ? rand(1.0, 1.6) : rand(2.0, 3.2));
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ================= 공유 기능 ================= */
+var nameInput = $('#nameInput');
+var makeBtn = $('#makeBtn');
+var shareResult = $('#shareResult');
+var linkField = $('#linkField');
+var previewLink = $('#previewLink');
+var nativeShareBtn = $('#nativeShareBtn');
+var lastBuiltName = '';
+var shareUrl = '', shareText = '';
+
+if(navigator.share){
+  nativeShareBtn.hidden = false;
+}
+
+function baseUrl(){
+  return location.origin + location.pathname;
+}
+function buildLink(name){
+  return baseUrl() + '?from=' + encodeURIComponent(name);
+}
+function buildText(name, url){
+  return '🎆 2027 새해 깜짝 복 선물이 도착했어요 ✨\n\n'
+       + name + '님이 보낸 새해 카운트다운 카드예요.\n'
+       + '별을 눌러 5초 카운트다운을 열어 보세요!\n\n'
+       + '👉 ' + url;
+}
+function copyText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+function legacyCopy(text){
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px;';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){ return false; }
+}
+
+function makeCard(){
+  var name = cleanName(nameInput.value);
+  if(!name){
+    toast('보내실 분 이름을 먼저 적어 주세요 ✍️');
+    try{ nameInput.focus(); }catch(e){}
+    return;
+  }
+  var url = buildLink(name);
+  var text = buildText(name, url);
+  shareUrl = url; shareText = text; lastBuiltName = name;
+  linkField.value = url;
+  previewLink.href = url;
+  shareResult.hidden = false;
+  copyText(text).then(function(ok){
+    var label = shareResult.querySelector('.result-label');
+    if(ok){
+      label.textContent = '✅ 카톡에 붙여넣을 문구와 링크를 복사했어요!';
+      toast('카톡에 붙여넣을 문구와 링크를 복사했어요! 💌');
+    } else {
+      label.textContent = '⬇️ 아래 링크를 길게 눌러 복사해 주세요';
+      toast('링크를 길게 눌러 복사해 주세요');
+      try{ linkField.focus(); linkField.select(); }catch(e){}
+    }
+    try{ shareResult.scrollIntoView({ behavior:'smooth', block:'nearest' }); }catch(e){}
+  });
+}
+makeBtn.addEventListener('click', makeCard);
+nameInput.addEventListener('keydown', function(e){
+  if(e.key === 'Enter'){ e.preventDefault(); makeCard(); }
+});
+nameInput.addEventListener('input', function(){
+  if(shareResult.hidden) return;
+  if(cleanName(nameInput.value) !== lastBuiltName){ shareResult.hidden = true; }
+});
+linkField.addEventListener('click', function(){
+  try{ linkField.select(); }catch(e){}
+});
+nativeShareBtn.addEventListener('click', function(){
+  if(!navigator.share || !shareUrl) return;
+  try{
+    navigator.share({
+      title: '2027 새해 깜짝 복 선물이 도착했어요 ✨',
+      text: '별을 눌러 5초 카운트다운을 열어 보세요!',
+      url: shareUrl
+    }).catch(function(err){
+      if(err && err.name === 'AbortError') return;
+      toast('공유 창을 열지 못했어요. 복사한 문구를 붙여넣어 주세요');
+    });
+  }catch(e){
+    toast('공유 창을 열지 못했어요. 복사한 문구를 붙여넣어 주세요');
+  }
+});
+
+/* ================= 시작 ================= */
+applySky();
+resize();
+window.addEventListener('resize', resize);
+window.addEventListener('orientationchange', function(){ setTimeout(resize, 250); });
+requestAnimationFrame(function(t){ lastT = t; frame(t); });
+
+/* 디버그용 (테스트에서 참조) */
+window.__newyear = { getStage: function(){ return stage; }, getDawn: function(){ return dawn; } };
+
+})();
+</script>
+</body>
+</html>
