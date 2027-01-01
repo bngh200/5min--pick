@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "products": [
     {
       "no": "01",
@@ -209,6 +209,39 @@
       "point": "의자 대신 안전한 넓은 발판·손잡이형 접이식 사다리",
       "url": "https://link.coupang.com/a/jVcEVATZfM",
       "image": "images/19.jpg"
+    },
+    {
+      "no": "20",
+      "date": "2027-01-01",
+      "category": "생활·청소",
+      "group": "건강·가전",
+      "title": "Teendow 고온 스팀청소기 SC05 화이트",
+      "price": "69,900원",
+      "point": "세제 없이 물만 넣고 고온 스팀, 바닥부터 창문·주방까지",
+      "url": "https://link.coupang.com/a/jW0Ns8pJ8K",
+      "image": "images/20.jpg"
+    },
+    {
+      "no": "21",
+      "date": "2027-01-01",
+      "category": "생활·청소",
+      "group": "욕실·안전",
+      "title": "레인보우샵 과탄산소다 PREMIUM 1kg × 5개",
+      "price": "쿠팡에서 확인",
+      "point": "삶지 말고 따뜻한 물에 풀어 담그는 산소계 표백제, 1kg 소분 5개",
+      "url": "https://link.coupang.com/a/jW087K4ZiK",
+      "image": "images/21.jpg"
+    },
+    {
+      "no": "22",
+      "date": "2027-01-01",
+      "category": "욕실·청소",
+      "group": "욕실·안전",
+      "title": "홈스타 바르는 곰팡이 싹! 120ml × 2개",
+      "price": "쿠팡에서 확인",
+      "point": "문지르지 않고 젤처럼 짜서 바르는 타일 줄눈·실리콘 곰팡이 제거제",
+      "url": "https://link.coupang.com/a/jW1hXFrBTM",
+      "image": "images/22.jpg"
     }
   ]
 }
